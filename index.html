@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOW SALON (DEMO)</title>
+    <style>
+body{font-family: sans-serif; text-align: center; margin: 0; background: #fff7f5;}
+header{background: #6d2e46; color: white; padding: 60px 20px;}
+header a {color: #f4a688;}
+ul {list-style: none; padding: 0;}
+img {object-fit: cover; border-radius: 12px; max-width: 100%;}
+button{background: #6d2e46; color: white; border: 0; border-radius: 20px; padding: 10px 28px;}
+footer{background: #6d2e46; color: white; padding: 15px;}
+    </style>
+</head>
+<body>
+   <header>
+<h1>Glow Salon</h1>
+<p>Hair,Nails and Makeup (Demo site)</p>
+<a href="#booking">Book now</a>
+   </header>
+   <section id="Services">
+<ul>
+<li>Braiding: UGX 50,000</li>
+<li>Manicure: UGX 25,000</li>
+<li>Makeup: UGX 45,000</li>
+<li>Lash Installation: UGX 20,000</li>
+</ul>
+   </section>
+   <section id="Gallery">
+<h2>Our work</h2>
+<img src="images/braids.jpg.jpeg" alt="braided hairtstyle"width="250" height="300">
+<img src="images/manicure.jpg.jpeg" alt="Manicured nails"width="250" height="300">
+<img src="images/makeup.jpg.jpeg" alt="Makeup look"width="250" height="300">
+<img src="images/lash.jpg.jpeg" alt="Lash look"width="250" height="300">
+
+   </section>
+   <section id="booking">
+<h2>Book an appointment</h2>
+<form>
+<p><label>Name: <input type="text" name="name" required></label></p>
+<p><label>Service:
+    <select name="Service">
+      <option>Braiding</option>
+      <option>Manicure</option>
+      <option>Makeup</option>
+      <option>Lash Installation</option>
+    </select>
+</label></p>
+<p><label>Date: <input type="date" name="date" required></label></p>
+<p><label>Time: <input type="time" name="time" required></label></p>
+<button type="submit">Book</button>
+</form>
+   </section>
+<footer>
+    <p>Contact: 0705531736 or located at Pioneer Mall PH34</p>
+</footer>   
+<script>
+  document.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = e.target.elements;
+    const message = `Hello, I am ${f.name.value}. I want to book ${f.Service.value} on ${f.date.value} at ${f.time.value}.`;
+    window.open('https://wa.me/256705531736?text=' + encodeURIComponent(message), '_blank');
+  });
+</script>
+</body>
+</html>
